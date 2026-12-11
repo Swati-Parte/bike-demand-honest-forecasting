@@ -1,0 +1,12 @@
+column,type,definition,when_known,available_at_prediction_time,used_as_feature
+day,int,Sequential day index 1-180,Known in advance (calendar),Yes,No (only used for splitting; avoids a trend feature that cannot extrapolate)
+weekday,int,day mod 7 (0-6),Known in advance (calendar),Yes,No (is_weekday used instead)
+is_weekday,int,1 if weekday<5 else 0,Known in advance (calendar),Yes,Yes
+temp,float,Mean daily temperature in C = 15+10*sin(day/28)+U(-2,2),End of the same day (a forecast would be imperfect),NO for same day; YES only as temp_lag1 (yesterday),Only lagged (temp_lag1)
+rain,int,1 if it rained that day (P=0.25),End of the same day,NO for same day; YES only as rain_lag1 (yesterday),Only lagged (rain_lag1)
+demand,int,Bike rentals that day = max(0,round(40+2*temp-18*rain+10*is_weekday+U(-8,8))),End of the same day,NO for same day; YES for days up to yesterday,TARGET; lagged as lag1 / lag7 / roll7
+lag1,int,demand of day t-1,Start of day t,Yes,Yes
+lag7,int,demand of day t-7 (same weekday last week),Start of day t,Yes,Yes
+roll7,float,mean demand of days t-7..t-1,Start of day t,Yes,Yes
+rain_lag1,int,rain on day t-1,Start of day t,Yes,Yes
+temp_lag1,float,temp on day t-1,Start of day t,Yes,Yes
