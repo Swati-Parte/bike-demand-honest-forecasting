@@ -1,4 +1,4 @@
-# Project 1 — Bike-rental demand, honest forecasting
+ Bike-rental demand, honest forecasting
 
 **Open first:** `REPORT.md` (everything, with figures).
 
